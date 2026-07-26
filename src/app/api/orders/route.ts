@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { databaseConfigured } from "@/lib/store";
 import { bodyTooLarge, clientIp, rateLimit, readJsonCapped } from "@/lib/rateLimit";
 
 /** 6 طلبات لكل 5 دقائق لكل IP — يمنع رشق الطلبات الوهمية */
@@ -27,6 +28,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "اسم الخدمة مطلوب" }, { status: 400 });
     }
 
+    // بدون قاعدة بيانات ما منقدر نحفظ الطلب، بس منخلي الزبون يكمل على
+    // واتساب بدل ما يشوف خطأ — الطلب بيوصل، بس ما بينسجل بلوحة التحكم.
+    if (!databaseConfigured()) {
+      return NextResponse.json({ id: null, saved: false }, { status: 202 });
+    }
+
     const serviceId = Number(body.serviceId);
     const service = Number.isInteger(serviceId)
       ? await prisma.service.findUnique({ where: { id: serviceId } })
@@ -44,11 +51,12 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return NextResponse.json({ id: order.id }, { status: 201 });
+    return NextResponse.json({ id: order.id, saved: true }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && error.message === "BODY_TOO_LARGE") {
       return NextResponse.json({ error: "الطلب كبير جداً" }, { status: 413 });
     }
+    console.error("[orders] تعذّر حفظ الطلب:", error);
     return NextResponse.json({ error: "تعذّر حفظ الطلب" }, { status: 500 });
   }
 }

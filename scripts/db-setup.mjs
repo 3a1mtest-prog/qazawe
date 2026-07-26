@@ -41,23 +41,28 @@ const runtime = pick(RUNTIME_URL_KEYS);
 const migration = pick(MIGRATION_URL_KEYS);
 
 if (!runtime || !migration) {
-  console.error(`
+  // ما منوقف البناء: المتجر بيشتغل بالكتالوج المدمج وزر الواتساب يعمل.
+  // اللي بيتعطّل هو حفظ الطلبات ولوحة التحكم — وهاد مكتوب صريح بصفحة /admin.
+  console.warn(`
 ╭──────────────────────────────────────────────────────────────╮
-│  ما في رابط قاعدة بيانات — البناء ما بيكمل بدونه              │
+│  تنبيه: ما في رابط قاعدة بيانات                               │
 ╰──────────────────────────────────────────────────────────────╯
 
-المطلوب: متغير بيئة اسمه DATABASE_URL فيه رابط PostgreSQL.
+الموقع رح ينشر ويشتغل بالكتالوج المدمج (الخدمات تظهر وزر الواتساب يعمل)،
+بس حفظ الطلبات ولوحة التحكم /admin رح يكونوا معطّلين.
 
-على Vercel:
-  1) Storage → Create Database → Postgres → اربطها بالمشروع
-  2) تأكد إن المتغير ظهر بـ Settings → Environment Variables
-  3) أعد النشر (Redeploy)
-
-محلياً: خذ رابط مجاني من neon.tech أو supabase.com وحطه بملف .env
+لتفعيلهم:
+  1) أنشئ قاعدة بيانات PostgreSQL
+     • Vercel: تبويب Storage → Create Database → اربطها بالمشروع
+     • أو مجاناً: neon.tech / supabase.com
+  2) أضف رابطها كمتغير DATABASE_URL — ومهم: فعّله لكل البيئات
+     (Production و Preview و Development). نشر أي فرع غير الفرع
+     الرئيسي بيُحسب Preview، فمتغير محدود على Production بس ما بيوصله.
+  3) أعد النشر — الجداول والخدمات بتتعبّى تلقائياً
 
 الأسماء اللي بفحصها: ${RUNTIME_URL_KEYS.join(", ")}
 `);
-  process.exit(1);
+  process.exit(0);
 }
 
 function run(label, command, env, { tolerate = false } = {}) {
