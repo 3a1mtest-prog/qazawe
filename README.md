@@ -14,13 +14,41 @@
 - 🎨 **الهوية البصرية الرسمية**: ألوان الهوية (#0B1F1B، #0F7A4D، #22FF88، #A7FFC8، #F5F7F6)، شعار AG، والنمط الهندسي
 - 🌐 عربي RTL بالكامل مع خطوط Alexandria و IBM Plex Sans Arabic
 
+## النشر على Vercel (الطريقة الموصى بها)
+
+المشروع مجهّز للنشر بالكامل — الترحيلات والتعبئة الأولية تنفّذ تلقائياً مع كل بناء.
+
+1. افتح [vercel.com/new](https://vercel.com/new) وسجّل دخول بحساب GitHub
+2. اختار ريبو **qazawe** واضغط **Import**، وحدّد الفرع
+   `claude/ghazawi-store-website-73llw8`
+3. **قبل الضغط على Deploy** — أنشئ قاعدة البيانات:
+   تبويب **Storage** → **Create Database** → **Postgres** → اربطها بالمشروع.
+   Vercel بيضيف `DATABASE_URL` تلقائياً.
+4. تحت **Environment Variables** أضف:
+
+   | الاسم | القيمة |
+   | --- | --- |
+   | `ADMIN_PASSWORD` | كلمة سر قوية خاصة بك (10 أحرف على الأقل) |
+
+5. اضغط **Deploy** — وخلال دقيقتين الموقع يطلع على رابط `.vercel.app`
+
+أول بناء بينشئ الجداول ويعبّي الخدمات والأقسام وآراء العملاء تلقائياً.
+لوحة التحكم بتصير جاهزة على `<your-domain>/admin`.
+
+> **ملاحظة:** لو نسيت `ADMIN_PASSWORD` الموقع بيشتغل عادي بس لوحة التحكم
+> بتضل مقفلة وبتفرجي رسالة تشرح شو ناقص — أضف المتغير وأعد النشر.
+
 ## التشغيل محلياً
+
+يحتاج رابط PostgreSQL. أسهل طريقة: قاعدة مجانية من
+[neon.tech](https://neon.tech) أو [supabase.com](https://supabase.com).
 
 ```bash
 npm install
-npx prisma migrate dev   # إنشاء قاعدة البيانات
-npx prisma db seed       # تعبئة الخدمات والبيانات الأولية
-npm run dev              # التشغيل على http://localhost:3000
+cp .env.example .env      # ضع DATABASE_URL و ADMIN_PASSWORD
+npx prisma migrate deploy # إنشاء الجداول
+npx prisma db seed        # تعبئة الخدمات والبيانات الأولية
+npm run dev               # التشغيل على http://localhost:3000
 ```
 
 ## لوحة التحكم
@@ -44,14 +72,15 @@ npm run dev              # التشغيل على http://localhost:3000
 الشعار الرسمي موجود بـ `public/logo.png` (خلفية شفافة) و`public/logo-square.png`
 (أيقونة مربعة تُستخدم كـ favicon وصورة المشاركة). لتغييره لاحقاً استبدل الملفين فقط.
 
-## النشر
+## النشر على سيرفر خاص (VPS)
 
-- **VPS / سيرفر خاص**: يشتغل مباشرة مع SQLite — `npm run build && npm start`
-- **Vercel**: ملفات SQLite لا تُحفظ على Vercel، فبدّل قاعدة البيانات إلى PostgreSQL (Neon/Supabase) أو Turso:
-  1. غيّر `provider` في `prisma/schema.prisma` إلى `postgresql`
-  2. حدّث `DATABASE_URL` في متغيرات البيئة
-  3. `npx prisma migrate deploy && npx prisma db seed`
+```bash
+npm install
+# ضع DATABASE_URL و ADMIN_PASSWORD في .env
+npm run build     # يشمل migrate deploy + seed
+npm start
+```
 
 ## التقنيات
 
-Next.js 15 (App Router) • React 19 • Tailwind CSS 4 • Prisma 6 • SQLite • TypeScript
+Next.js 15 (App Router) • React 19 • Tailwind CSS 4 • Prisma 6 • PostgreSQL • TypeScript
