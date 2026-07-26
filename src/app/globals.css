@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plex-arabic), "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-alexandria), "Alexandria", "Segoe UI", Tahoma, sans-serif;
+
+  /* لوحة ألوان الهوية البصرية الرسمية — AL-GHAZAWE STORE */
+  --color-brand-300: #4ade8c;
+  --color-brand-400: #22cc74;
+  --color-brand-500: #14a763;
+  --color-brand-600: #0f7a4d; /* EMERALD */
+  --color-brand-700: #0f5c3d;
+  --color-brand-800: #103829;
+  --color-brand-850: #0d2a21;
+  --color-brand-900: #0b1f1b; /* DEEP EMERALD */
+  --color-brand-950: #050f0d;
+
+  --color-neon: #22ff88; /* NEON GREEN */
+  --color-mint: #a7ffc8; /* MINT GREEN */
+  --color-offwhite: #f5f7f6; /* OFF-WHITE */
+
+  --color-whatsapp: #25d366;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 7s ease-in-out 1.5s infinite;
+  --animate-shine: shine 8s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes shine {
+    0%,
+    100% {
+      transform: translateX(-60%) rotate(18deg);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateX(60%) rotate(18deg);
+      opacity: 0.7;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-offwhite);
+  background-color: var(--color-brand-950);
+  background-image:
+    radial-gradient(1100px circle at 85% -10%, rgba(34, 255, 136, 0.09), transparent 45%),
+    radial-gradient(900px circle at 5% 108%, rgba(15, 122, 77, 0.18), transparent 42%),
+    linear-gradient(165deg, var(--color-brand-900) 0%, var(--color-brand-950) 55%, #071a15 100%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* بطاقة زجاجية بلمسة فخمة */
+.glass {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(167, 255, 200, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-hover {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 255, 136, 0.45);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.6),
+    0 0 24px -6px rgba(34, 255, 136, 0.25);
+}
+
+/* تدرج نصي بألوان الهوية */
+.text-neon-gradient {
+  background: linear-gradient(120deg, var(--color-mint) 0%, var(--color-neon) 45%, #22cc74 75%, var(--color-brand-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-neon {
+  background: linear-gradient(135deg, var(--color-neon) 0%, #1ddc75 55%, var(--color-brand-600) 130%);
+  color: #04150c;
+  box-shadow:
+    0 10px 30px -10px rgba(34, 255, 136, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn-neon:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 36px -12px rgba(34, 255, 136, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #2ee075 0%, var(--color-whatsapp) 60%, #1cae53 100%);
+  color: #04240f;
+  box-shadow:
+    0 10px 28px -10px rgba(37, 211, 102, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.section-anchor {
+  scroll-margin-top: 96px;
+}
+
+/* إخفاء شريط التمرير لتبويبات الأقسام الأفقية */
+.tabs-scroll {
+  scrollbar-width: none;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* لمعة قطرية مثل خلفية الشعار */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: -60% -30%;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(167, 255, 200, 0.05) 45%,
+    rgba(167, 255, 200, 0.1) 50%,
+    rgba(167, 255, 200, 0.05) 55%,
+    transparent 70%
+  );
+  transform: rotate(18deg);
+  animation: var(--animate-shine);
+  pointer-events: none;
+}
+
+/* النمط الهندسي للهوية — شيفرون مستوحى من حرفي A و G */
+.brand-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='40' viewBox='0 0 56 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2322FF88' stroke-opacity='0.05' stroke-width='2'%3E%3Cpath d='M0 30 L14 10 L28 30'/%3E%3Cpath d='M28 30 L42 10 L56 30'/%3E%3Cpath d='M7 40 L14 30 L21 40'/%3E%3Cpath d='M35 40 L42 30 L49 40'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(34, 255, 136, 0.35);
+  color: #fff;
+}
