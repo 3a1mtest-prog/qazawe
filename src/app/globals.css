@@ -69,12 +69,37 @@ body {
   font-family: var(--font-sans);
   color: var(--color-offwhite);
   background-color: var(--color-brand-950);
+  min-height: 100dvh;
+}
+
+/*
+ * الخلفية المتدرجة على طبقة ثابتة مستقلة بدل background-attachment: fixed
+ * لأن الأخيرة غير موثوقة على سفاري iOS (بتقفز مع التمرير).
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(1100px circle at 85% -10%, rgba(34, 255, 136, 0.09), transparent 45%),
     radial-gradient(900px circle at 5% 108%, rgba(15, 122, 77, 0.18), transparent 42%),
     linear-gradient(165deg, var(--color-brand-900) 0%, var(--color-brand-950) 55%, #071a15 100%);
-  background-attachment: fixed;
-  min-height: 100dvh;
+}
+
+/* حالة تركيز واضحة لكل عنصر تفاعلي — ضرورية للتنقل بالكيبورد */
+:where(a, button, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* على الأزرار الخضراء نستخدم حداً غامقاً حتى يبان فوق الأخضر */
+.btn-neon:focus-visible,
+.btn-whatsapp:focus-visible {
+  outline: 2px solid var(--color-brand-950);
+  outline-offset: 2px;
 }
 
 .font-display {

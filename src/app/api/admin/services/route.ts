@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { isAdmin } from "@/lib/adminAuth";
+import { guardAdmin } from "@/lib/adminGuard";
+import { readJsonCapped } from "@/lib/rateLimit";
 
-export async function GET() {
-  if (!(await isAdmin())) return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
+export async function GET(req: NextRequest) {
+  const denied = await guardAdmin(req);
+  if (denied) return denied;
+
   const services = await prisma.service.findMany({
     orderBy: [{ categoryId: "asc" }, { sort: "asc" }],
     include: { category: { select: { name: true } } },
@@ -12,14 +15,19 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
+  const denied = await guardAdmin(req);
+  if (denied) return denied;
+
   try {
-    const body = await req.json();
+    const body = (await readJsonCapped(req)) as Record<string, unknown>;
     const name = String(body.name ?? "").trim();
     const categoryId = Number(body.categoryId);
     const price = Number(body.price);
-    if (!name || !Number.isInteger(categoryId) || !Number.isFinite(price)) {
-      return NextResponse.json({ error: "الاسم والقسم والسعر مطلوبين" }, { status: 400 });
+    if (!name || !Number.isInteger(categoryId) || !Number.isFinite(price) || price < 0) {
+      return NextResponse.json(
+        { error: "يرجى تعبئة الاسم والقسم والسعر بشكل صحيح" },
+        { status: 400 },
+      );
     }
     const service = await prisma.service.create({
       data: {

@@ -36,11 +36,11 @@ export default function AdminLogin() {
         <div className="flex flex-col items-center text-center">
           <Logo className="h-16 text-4xl" />
           <h1 className="font-display mt-4 text-xl font-bold text-offwhite">لوحة تحكم غزاوي ستور</h1>
-          <p className="mt-1 text-sm text-offwhite/60">أدخل كلمة السر للمتابعة</p>
+          <p className="mt-1 text-sm text-offwhite/70">أدخل كلمة السر للمتابعة</p>
         </div>
         <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
           <div>
-            <label htmlFor="admin-password" className="mb-1.5 block text-sm font-semibold text-offwhite/80">
+            <label htmlFor="admin-password" className="mb-1.5 block text-sm font-semibold text-offwhite/85">
               كلمة السر
             </label>
             <input
@@ -49,14 +49,20 @@ export default function AdminLogin() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoFocus
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-offwhite focus:border-neon/60 focus:outline-none focus:ring-2 focus:ring-neon/25"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "login-error" : undefined}
+              className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-offwhite focus:border-neon/60 focus:outline-none focus:ring-2 focus:ring-neon/30"
             />
           </div>
-          {error && <p className="text-sm font-semibold text-red-400">{error}</p>}
+          {error && (
+            <p id="login-error" role="alert" className="text-sm font-semibold text-red-300">
+              {error}
+            </p>
+          )}
           <button
             type="submit"
             disabled={loading || !password}
-            className="btn-neon cursor-pointer rounded-xl px-6 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-neon min-h-12 cursor-pointer rounded-xl px-6 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "جارٍ الدخول..." : "دخول"}
           </button>

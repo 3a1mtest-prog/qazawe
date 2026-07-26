@@ -10,11 +10,11 @@ const faqs = [
   },
   {
     q: "هل الخدمات آمنة على حسابي؟",
-    a: "آمنة تماماً. ما منطلب كلمة سر حسابك أبداً — كل الخدمات تنفذ عبر رابط الحساب أو المنشور أو الآيدي فقط، وبطرق متوافقة مع المنصات للحفاظ على أمان حسابك.",
+    a: "آمنة تماماً. ما بنطلب كلمة سر حسابك أبداً — كل الخدمات تنفذ عبر رابط الحساب أو المنشور أو الآيدي فقط، وبطرق متوافقة مع المنصات للحفاظ على أمان حسابك.",
   },
   {
     q: "قديش بياخد تنفيذ الطلب؟",
-    a: "أغلب خدمات المتابعين والمشاهدات تبدأ خلال دقائق إلى ساعة من تأكيد الطلب. شحن الألعاب والاشتراكات بتم غالباً بشكل فوري. الخدمات الخاصة (توثيق، إدارة حسابات) بنتفق على مدتها عند التواصل.",
+    a: "أغلب خدمات المتابعين والمشاهدات تبدأ خلال دقائق إلى ساعة من تأكيد الطلب. شحن الألعاب والاشتراكات بيتم غالباً بشكل فوري. الخدمات الخاصة (توثيق، إدارة حسابات) بنتفق على مدتها عند التواصل.",
   },
   {
     q: "شو طرق الدفع المتاحة؟",
@@ -50,9 +50,11 @@ export default function FAQ() {
               <div key={faq.q} className="glass overflow-hidden rounded-2xl">
                 <button
                   type="button"
+                  id={`faq-button-${i}`}
                   onClick={() => setOpenIndex(open ? null : i)}
                   aria-expanded={open}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-start transition-colors hover:bg-white/5"
+                  aria-controls={`faq-panel-${i}`}
+                  className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-start transition-colors hover:bg-white/5"
                 >
                   <span className="font-display text-sm font-bold text-offwhite sm:text-base">{faq.q}</span>
                   <ChevronDownIcon
@@ -60,7 +62,12 @@ export default function FAQ() {
                   />
                 </button>
                 {open && (
-                  <p className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-offwhite/70">
+                  <p
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-button-${i}`}
+                    className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-offwhite/75"
+                  >
                     {faq.a}
                   </p>
                 )}

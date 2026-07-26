@@ -39,11 +39,11 @@ export default function Hero({ whatsappUrl, storeName, storeNameEn }: HeroProps)
           </span>
 
           <h1 className="font-display mt-6 text-4xl leading-[1.3] font-bold sm:text-5xl lg:text-[3.1rem]">
-            نصنع <span className="text-neon-gradient whitespace-nowrap">حضورك الرقمي</span> ونحوّل
+            نصنع <span className="text-neon-gradient sm:whitespace-nowrap">حضورك الرقمي</span> ونحوّل
             أفكارك إلى نجاح
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-offwhite/70 sm:text-lg lg:mx-0">
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-offwhite/75 sm:text-lg lg:mx-0">
             {storeName} — متجرك الأول لخدمات السوشيال ميديا: متابعين، لايكات ومشاهدات لكل المنصات،
             شحن ألعاب، واشتراكات مميزة. تسليم فوري، ضمان حقيقي، ودعم على مدار الساعة.
           </p>
@@ -71,7 +71,7 @@ export default function Hero({ whatsappUrl, storeName, storeNameEn }: HeroProps)
                 <dd className="font-display text-2xl font-bold text-neon" dir="ltr">
                   {stat.value}
                 </dd>
-                <dd className="mt-1 text-xs text-offwhite/65">{stat.label}</dd>
+                <dd className="mt-1 text-xs text-offwhite/75">{stat.label}</dd>
               </div>
             ))}
           </dl>
@@ -82,12 +82,12 @@ export default function Hero({ whatsappUrl, storeName, storeNameEn }: HeroProps)
           <div className="sheen glass relative rounded-[2rem] p-10">
             <div className="brand-pattern absolute inset-0 rounded-[2rem] opacity-60" />
             <div className="relative flex flex-col items-center gap-6 py-6">
-              <Logo className="h-36 text-6xl drop-shadow-[0_0_35px_rgba(34,255,136,0.35)]" />
+              <Logo className="h-40 text-6xl drop-shadow-[0_0_35px_rgba(34,255,136,0.35)]" priority />
               <div className="text-center" dir="ltr">
                 <p className="font-display text-2xl font-bold tracking-[0.18em] text-offwhite">AL-GHAZAWE</p>
                 <p className="mt-1 text-sm font-semibold tracking-[0.55em] text-neon">STORE</p>
               </div>
-              <p className="text-sm text-offwhite/60">نصنع حضورك الرقمي ونحوّل أفكارك إلى نجاح</p>
+              <p className="text-sm text-offwhite/70">نصنع حضورك الرقمي ونحوّل أفكارك إلى نجاح</p>
             </div>
           </div>
 
@@ -97,7 +97,7 @@ export default function Hero({ whatsappUrl, storeName, storeNameEn }: HeroProps)
               <InstagramIcon className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-xs text-offwhite/60">متابعين انستقرام</p>
+              <p className="text-xs text-offwhite/70">متابعين انستقرام</p>
               <p className="font-display text-sm font-bold text-neon" dir="ltr">
                 +1,000
               </p>
@@ -109,7 +109,7 @@ export default function Hero({ whatsappUrl, storeName, storeNameEn }: HeroProps)
               <TikTokIcon className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-xs text-offwhite/60">مشاهدات تيك توك</p>
+              <p className="text-xs text-offwhite/70">مشاهدات تيك توك</p>
               <p className="font-display text-sm font-bold text-neon" dir="ltr">
                 +50,000
               </p>
@@ -121,7 +121,7 @@ export default function Hero({ whatsappUrl, storeName, storeNameEn }: HeroProps)
               <CrownIcon className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-xs text-offwhite/60">اشتراكات مميزة</p>
+              <p className="text-xs text-offwhite/70">اشتراكات مميزة</p>
               <p className="flex items-center gap-1 text-sm font-bold text-neon">
                 <BadgeCheckIcon className="h-4 w-4" />
                 بضمان كامل

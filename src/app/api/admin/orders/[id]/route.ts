@@ -1,16 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { isAdmin } from "@/lib/adminAuth";
+import { guardAdmin } from "@/lib/adminGuard";
+import { readJsonCapped } from "@/lib/rateLimit";
 
 type Params = { params: Promise<{ id: string }> };
 
 const allowedStatuses = ["pending", "processing", "completed", "canceled"];
 
 export async function PATCH(req: NextRequest, { params }: Params) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
+  const denied = await guardAdmin(req);
+  if (denied) return denied;
+
   const { id } = await params;
   try {
-    const body = await req.json();
+    const body = (await readJsonCapped(req)) as Record<string, unknown>;
     const status = String(body.status ?? "");
     if (!allowedStatuses.includes(status)) {
       return NextResponse.json({ error: "حالة غير صالحة" }, { status: 400 });
@@ -22,8 +25,10 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: Params) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
+export async function DELETE(req: NextRequest, { params }: Params) {
+  const denied = await guardAdmin(req);
+  if (denied) return denied;
+
   const { id } = await params;
   try {
     await prisma.order.delete({ where: { id: Number(id) } });

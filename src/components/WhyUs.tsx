@@ -16,7 +16,7 @@ const features = [
   {
     icon: ShieldIcon,
     title: "أمان تام",
-    text: "ما منطلب كلمة سر حسابك أبداً — كل الخدمات تنفذ عبر الرابط أو الآيدي فقط وبطرق آمنة.",
+    text: "ما بنطلب كلمة سر حسابك أبداً — كل الخدمات تنفذ عبر الرابط أو الآيدي فقط وبطرق آمنة.",
   },
   {
     icon: BadgeCheckIcon,
@@ -49,7 +49,7 @@ export default function WhyUs() {
           <h2 className="font-display mt-3 text-3xl font-bold sm:text-4xl">
             رؤية واضحة، استراتيجيات ذكية، <span className="text-neon-gradient">نتائج ملموسة</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-offwhite/65 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-offwhite/70 sm:text-base">
             مش مجرد متجر خدمات — إحنا شريكك ببناء حضور رقمي قوي يخلي جمهورك يوصلك وين ما كان.
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function WhyUs() {
                 <feature.icon className="h-6 w-6" />
               </span>
               <h3 className="font-display mt-4 text-lg font-bold text-offwhite">{feature.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-offwhite/60">{feature.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-offwhite/70">{feature.text}</p>
             </article>
           ))}
         </div>

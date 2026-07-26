@@ -34,8 +34,13 @@ export const metadata: Metadata = {
     description:
       "نصنع حضورك الرقمي ونحول أفكارك إلى نجاح — متابعين، مشاهدات، شحن ألعاب واشتراكات مميزة بتسليم فوري.",
     type: "website",
-    locale: "ar_AR",
+    locale: "ar_PS",
     siteName: "غزاوي ستور",
+    images: [{ url: "/logo-square.png", width: 512, height: 512, alt: "AL-GHAZAWE STORE" }],
+  },
+  icons: {
+    icon: [{ url: "/logo-square.png", type: "image/png" }],
+    apple: [{ url: "/logo-square.png" }],
   },
 };
 

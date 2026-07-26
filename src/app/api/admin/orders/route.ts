@@ -1,12 +1,22 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { isAdmin } from "@/lib/adminAuth";
+import { guardAdmin } from "@/lib/adminGuard";
 
-export async function GET() {
-  if (!(await isAdmin())) return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
-  const orders = await prisma.order.findMany({
-    orderBy: { createdAt: "desc" },
-    take: 300,
-  });
-  return NextResponse.json(orders);
+const PAGE_SIZE = 100;
+
+export async function GET(req: NextRequest) {
+  const denied = await guardAdmin(req);
+  if (denied) return denied;
+
+  const page = Math.max(1, Number(req.nextUrl.searchParams.get("page")) || 1);
+  const [orders, total] = await Promise.all([
+    prisma.order.findMany({
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+    prisma.order.count(),
+  ]);
+
+  return NextResponse.json({ orders, total, page, pageSize: PAGE_SIZE });
 }

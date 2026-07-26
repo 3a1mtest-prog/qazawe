@@ -415,8 +415,13 @@ const settings: Record<string, string> = {
 };
 
 async function main() {
-  const serviceCount = await prisma.service.count();
-  if (serviceCount > 0) {
+  // نتحقق من القسمين والخدمات: لو في أقسام موجودة، إعادة الإنشاء بتفشل
+  // على قيد التفرّد slug — فمنتجاهل التعبئة بدل ما ينكسر السكربت.
+  const [serviceCount, categoryCount] = await Promise.all([
+    prisma.service.count(),
+    prisma.category.count(),
+  ]);
+  if (serviceCount > 0 || categoryCount > 0) {
     console.log("Database already seeded, skipping catalog seed.");
   } else {
     for (const [ci, cat] of catalog.entries()) {
