@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "prisma migrate deploy && (prisma db seed || echo 'seed skipped') && next build --turbopack",
+    "build": "node scripts/db-setup.mjs && next build --turbopack",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "db:setup": "node scripts/db-setup.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
